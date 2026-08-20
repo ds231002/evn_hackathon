@@ -1,0 +1,24 @@
+# Daten
+data/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.md
+*.docx
+*.json
+*.index
+*.ipynb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# IDE
+.vscode/
