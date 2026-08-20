@@ -4,7 +4,10 @@ from sentence_transformers import SentenceTransformer
 
 EMBEDDING_MODEL = SentenceTransformer("BAAI/bge-m3")
 
-def build_faiss_index(chunks: list[str]):
+def _save_index(index, file_path: str):
+    faiss.write_index(index, file_path)
+
+def build_faiss_index(chunks: list[str], output_path: str):
     """Erstellt einen FAISS-Index aus einer Liste von Text-Chunks."""
 
     embeddings = EMBEDDING_MODEL.encode(
@@ -18,10 +21,11 @@ def build_faiss_index(chunks: list[str]):
     index = faiss.IndexFlatIP(dimension)
     index.add(embeddings.astype(np.float32))
 
-    return index
+    _save_index(index, output_path)
 
-def save_index(index, file_name: str):
-    faiss.write_index(index, file_name)
+    print(f"Index erfolgreich gespeichert: {output_path}")
+
+    return index
 
 def load_index(file_name: str):
     return faiss.read_index(file_name)
