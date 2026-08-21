@@ -1,4 +1,5 @@
 # Daten
+backup/
 data/
 *.xlsx
 *.xls
@@ -9,6 +10,7 @@ data/
 *.json
 *.index
 *.ipynb
+*.html
 
 # Python
 __pycache__/

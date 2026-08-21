@@ -133,7 +133,7 @@ ul{{margin-top:0}}
 
 <div class="section">
 <h2>Neue Information</h2>
-<p>{html.escape(r["new_information"])}</p>
+{_markdown_to_html(r["new_information"])}
 
 <h2>Begründung</h2>
 <p>{html.escape(r["reason"])}</p>
