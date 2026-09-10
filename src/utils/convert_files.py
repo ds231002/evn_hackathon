@@ -94,7 +94,7 @@ def convert_md_to_chunks(
         output_filepath: Optionaler Pfad für die JSON-Ausgabedatei
         chunk_level: Ebene der Überschriften, die als Chunk-Beginn dienen (1-6)
         ignore_first_level: Wenn True, wird die erste Ebene der Überschriften
-                           (z.B. "# Hauptüberschrift") nicht in jedem Chunk enthalten sein
+        (z.B. "# Hauptüberschrift") nicht in jedem Chunk enthalten sein
     """
     
     input_filepath = Path(input_filepath)
