@@ -1,7 +1,8 @@
 import re
 from pathlib import Path
 from openpyxl import load_workbook
-from utils.files import save_json, file_exists
+from ds_toolkit.files import save_json
+
 
 def convert_xlsx_to_md(
     input_filepath: str,

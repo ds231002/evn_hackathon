@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 import html
 import json
 import re
@@ -69,10 +68,10 @@ def _markdown_to_html(text: str) -> str:
     return "\n".join(out)
 
 
-def create_html_report(results, output_file="evaluation.html", title="FAQ Wissensabdeckung"):
-    if isinstance(results, (str, Path)):
-        with open(results, encoding="utf-8") as f:
-            results = json.load(f)
+def create_html_report(evaluation, output_path="evaluation.html", title="FAQ Wissensabdeckung"):
+    if isinstance(evaluation, (str, Path)):
+        with open(evaluation, encoding="utf-8") as f:
+            evaluation = json.load(f)
 
     counts = {
         "fully_answered": 0,
@@ -80,7 +79,7 @@ def create_html_report(results, output_file="evaluation.html", title="FAQ Wissen
         "not_answered": 0,
     }
 
-    for r in results:
+    for r in evaluation:
         counts[r["category"]] += 1
 
     html_doc = f"""<!DOCTYPE html>
@@ -121,7 +120,7 @@ ul{{margin-top:0}}
 <div class="container">
 """
 
-    for idx, r in enumerate(results, 1):
+    for idx, r in enumerate(evaluation, 1):
         label, color = CATEGORY_INFO[r["category"]]
 
         html_doc += f"""
@@ -155,5 +154,5 @@ ul{{margin-top:0}}
 
     html_doc += "</div></body></html>"
 
-    Path(output_file).write_text(html_doc, encoding="utf-8")
-    return output_file
+    Path(output_path).write_text(html_doc, encoding="utf-8")
+    return output_path
