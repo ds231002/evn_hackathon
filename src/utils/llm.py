@@ -21,7 +21,7 @@ OLLAMA_CLIENT = OpenAI(
     base_url="http://localhost:11434/v1",
     api_key="ollama",
 )
-OLLAMA_MODEL = "qwen3:30b"
+OLLAMA_MODEL = "qwen3.6:27b"
 
 # selected
 CLIENT = OLLAMA_CLIENT
