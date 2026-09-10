@@ -2,7 +2,6 @@ import time
 # from openai import OpenAI
 from pydantic import BaseModel
 
-from ds_toolkit.files import save_json
 from ds_toolkit.retrieval import search_nearest_chunks
 from ds_toolkit.llm import get_response
 
@@ -65,14 +64,14 @@ def create_evaluation(
 
         nearest_chunks = search_nearest_chunks(new_information, index, chunks, embedder, k=next_k_chunks)
         prompt = _build_prompt(new_information, chunks)
-        # print("start get_response")
+
         response = get_response(
             client=client,
             model=model,
             user_input=prompt,
             text_format=Evaluation,
         )
-        # print(response)
+
         evaluation = response.output_parsed
 
         results.append({
